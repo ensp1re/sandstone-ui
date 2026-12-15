@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" data-accent="moss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basin — soil sensors and water plans for irrigated farms</title>
+<meta name="description" content="Soil probes, flow meters and local forecasts that tell each zone when to water.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="sandstone.css">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="sandstone.js" defer></script>
+</head>
+<body>
+
+<header class="nav" data-nav-top>
+  <div class="nav-in">
+    <a href="#" class="wordmark" aria-label="Basin home">basin<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="dropdown hide-sm" data-menu data-hover>
+        <button class="nav-link" type="button">Product <i data-lucide="chevron-down" class="chev"></i></button>
+        <div class="menu">
+          <a class="menu-item rich" href="#sensors"><b>Sensors</b><span>Soil probes and flow meters.</span></a>
+          <a class="menu-item rich" href="#forecast"><b>Forecasts</b><span>Rain and heat for your fields.</span></a>
+          <a class="menu-item rich" href="#app"><b>Field app</b><span>Plans and alerts on any phone.</span></a>
+        </div>
+      </div>
+      <a class="nav-link hide-sm" href="#">Pricing</a>
+      <a class="nav-link hide-sm" href="docs.html">Docs</a>
+      <a class="nav-link hide-sm" href="#insights">Blog</a>
+      <a class="btn btn-primary" href="app.html" style="margin-left:8px">Open app</a>
+      <button class="btn btn-icon nav-burger" type="button" aria-label="Menu" data-sheet-toggle style="background:none"><i data-lucide="menu" class="ic-open"></i><i data-lucide="x" class="ic-close"></i></button>
+    </nav>
+  </div>
+</header>
+<div class="scrim"></div>
+<nav class="sheet" aria-label="Mobile">
+  <p class="small muted">Product</p>
+  <a href="#sensors">Sensors<span>Soil probes and flow meters.</span><i data-lucide="arrow-right"></i></a>
+  <a href="#forecast">Forecasts<span>Rain and heat for your fields.</span><i data-lucide="arrow-right"></i></a>
+  <a href="#app">Field app<span>Plans and alerts on any phone.</span><i data-lucide="arrow-right"></i></a>
+  <hr>
+  <a href="#">Pricing<i data-lucide="arrow-right"></i></a>
+  <a href="docs.html">Docs<i data-lucide="arrow-right"></i></a>
+</nav>
+
+<main class="frame">
+  <!-- HERO: full frame → card between the words -->
+  <section class="hero" data-hero>
+    <div class="backdrop"></div>
+    <div class="hero-bg"><canvas data-topo data-seed="4"></canvas></div>
+    <div class="hero-stage bleed">
+      <div class="hero-frame notch"><canvas data-terrain data-seed="11" aria-hidden="true"></canvas></div>
+      <h1 class="hero-title"><span>Every</span> <span class="hero-mid">drop</span> <span>counted.</span></h1>
+      <div class="hero-logos marquee" data-speed="36" aria-label="Farms using Basin">
+        <div class="marquee-track" style="--logo-gap:56px">
+          <span class="logo-text"><i data-lucide="sprout" style="width:24px;height:24px"></i>Valle Verde</span>
+          <span class="logo-text"><i data-lucide="mountain" style="width:24px;height:24px"></i>Northfork</span>
+          <span class="logo-text"><i data-lucide="wheat" style="width:24px;height:24px"></i>Amberfield</span>
+          <span class="logo-text"><i data-lucide="waves" style="width:24px;height:24px"></i>Clearwater</span>
+          <span class="logo-text"><i data-lucide="leaf" style="width:24px;height:24px"></i>Saltbush</span>
+          <span class="logo-text"><i data-lucide="sun" style="width:24px;height:24px"></i>Ridgeline</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-after">
+      <p class="lead" style="--measure:360px" data-reveal>Soil probes and local forecasts that tell each zone when to water, and when to wait.</p>
+      <dl class="stats center">
+        <div class="stat" data-reveal style="--i:0"><dt>Fields <button class="btn-reset" data-tip="Fields with at least one active probe." aria-label="About fields" style="all:unset;display:inline-grid;color:var(--muted)"><i data-lucide="info" style="width:12px;height:12px"></i></button></dt><dd data-roll>12K+</dd></div>
+        <div class="stat" data-reveal style="--i:1"><dt>Water saved</dt><dd data-roll>3.1B L</dd></div>
+        <div class="stat" data-reveal style="--i:2"><dt>Payback</dt><dd data-roll>7 mo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- FEATURE SPLIT: auto-advancing list + figure that swaps -->
+  <section class="section line-top" id="sensors">
+    <div class="wrap split">
+      <div class="stack" style="--gap:40px">
+        <div class="head" data-reveal>
+          <span class="tag">Sensors</span>
+          <h2 class="title"><span class="line mute">Rain is a guess.</span><span class="line">Soil data is not.</span></h2>
+          <p class="lead">Probes at three depths report moisture, temperature and salinity every 15 minutes. Basin turns the readings into a plan for each zone.</p>
+        </div>
+        <div class="acc-auto" data-acc data-acc-auto data-acc-media="#sensor-art" data-reveal>
+          <div class="acc-item is-open">
+            <button class="acc-btn" type="button"><span class="ibox"><i data-lucide="droplets"></i></span>Soil moisture</button>
+            <div class="acc-panel"><div><div class="stack" style="--gap:12px"><p class="small subtle">See how deep water reaches after each cycle, at 20, 40 and 60 cm.</p><a class="link small" href="docs.html">How probes work</a></div></div></div>
+            <span class="acc-progress"></span>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button"><span class="ibox"><i data-lucide="gauge"></i></span>Flow meters</button>
+            <div class="acc-panel"><div><div class="stack" style="--gap:12px"><p class="small subtle">Clamp-on meters record what each valve delivers, so a leak shows up the same day.</p><a class="link small" href="docs.html">Fit a flow meter</a></div></div></div>
+            <span class="acc-progress"></span>
+          </div>
+          <div class="acc-item" id="forecast">
+            <button class="acc-btn" type="button"><span class="ibox"><i data-lucide="cloud-rain"></i></span>Local forecast</button>
+            <div class="acc-panel"><div><div class="stack" style="--gap:12px"><p class="small subtle">Rain and heat for your coordinates move or skip the next cycle.</p><a class="link small" href="docs.html">Forecast sources</a></div></div></div>
+            <span class="acc-progress"></span>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button"><span class="ibox"><i data-lucide="bell"></i></span>Alerts</button>
+            <div class="acc-panel"><div><div class="stack" style="--gap:12px"><p class="small subtle">A text when a zone runs dry or a line loses pressure. Nothing else.</p><a class="link small" href="docs.html">Alert rules</a></div></div></div>
+            <span class="acc-progress"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card dots-bg" style="aspect-ratio:1;padding:0" data-reveal>
+        <div class="media-stack" id="sensor-art" style="height:100%;place-items:center">
+          <div style="display:grid;place-items:center">
+            <svg class="donut" data-in viewBox="0 0 36 36" style="grid-area:1/1;--donut-v:31;--donut-size:220px;--donut-sw:2.2"><circle class="track" cx="18" cy="18" r="15.9" pathLength="100" style="stroke:var(--card)"/><circle class="val" cx="18" cy="18" r="15.9" pathLength="100"/></svg>
+            <div style="grid-area:1/1;text-align:center"><div class="amount" style="font-size:44px">31<span class="frac">%</span></div><p class="xs muted">moisture at 40 cm</p></div>
+          </div>
+          <div style="position:relative;width:86%;color:var(--a-600)">
+            <svg class="flow" viewBox="0 0 400 220"><path class="lane" d="M10 110 C120 110 140 40 250 40 L390 40"/><path class="lane" d="M10 110 L390 110"/><path class="lane" d="M10 110 C120 110 140 180 250 180 L390 180"/></svg>
+            <span class="packet" style="offset-path:path('M10 110 C120 110 140 40 250 40 L390 40');--packet-t:3s"></span>
+            <span class="packet" style="offset-path:path('M10 110 L390 110');--packet-t:2.6s;--packet-d:-1s"></span>
+            <span class="packet" style="offset-path:path('M10 110 C120 110 140 180 250 180 L390 180');--packet-t:3.4s;--packet-d:-2s"></span>
+            <div class="node" style="left:0;top:50%;min-width:0">Main line<span class="v num">42 L/min</span></div>
+          </div>
+          <div class="bars" data-in style="width:72%;--bars-h:220px;--bar-gap:10px">
+            <i style="--bar-v:30%;--i:0"><b style="--bar-part:0%"></b></i><i style="--bar-v:55%;--i:1"><b style="--bar-part:0%"></b></i><i style="--bar-v:90%;--i:2"><b style="--bar-part:70%"></b></i><i style="--bar-v:70%;--i:3"><b style="--bar-part:40%"></b></i><i style="--bar-v:25%;--i:4"><b style="--bar-part:0%"></b></i><i style="--bar-v:15%;--i:5"><b style="--bar-part:0%"></b></i><i style="--bar-v:40%;--i:6"><b style="--bar-part:10%"></b></i>
+          </div>
+          <div class="stack" style="--gap:12px;align-items:center">
+            <span class="chip-float"><span class="live" style="background:var(--warning)"></span>Zone 4 below 18%</span>
+            <span class="chip-float" style="animation-delay:-2s"><i data-lucide="gauge"></i>Line B pressure dropped</span>
+            <span class="chip-float" style="animation-delay:-3.5s"><span class="live"></span>Zone 4 back to 26%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT: letters fill as you scroll -->
+  <section class="statement line-top">
+    <div class="glow" style="--glow-c:var(--a-300);--glow-o:.8"></div>
+    <h2 data-fill>Water by what the soil needs, not by the calendar.</h2>
+  </section>
+
+  <!-- PRODUCT + BENTO -->
+  <section class="section line-top" id="app">
+    <div class="wrap stack" style="--gap:48px">
+      <div class="head-row" data-reveal>
+        <div class="head">
+          <span class="wordmark" style="font-size:22px">basin<span class="dot">.</span> <span class="lockup">Field</span></span>
+          <h2 class="title"><span class="line mute">Give every zone</span><span class="line">its own schedule.</span></h2>
+        </div>
+        <a class="btn btn-primary" href="app.html">See the field app</a>
+      </div>
+      <div class="bento">
+        <article class="card span-7" data-reveal>
+          <h3 class="card-title">Connect a probe with one call</h3>
+          <div class="art">
+            <div class="code-window" data-in style="width:min(100%,560px)">
+              <div class="code-tools"><span>ts</span><button class="btn-reset" data-copy-from="#code-1" aria-label="Copy code" style="all:unset;cursor:pointer;display:inline-grid"><i data-lucide="copy" class="ic-copy"></i><i data-lucide="check" class="ic-done"></i></button></div>
+<pre id="code-1"><span class="ln" style="--i:0"><span class="tok-k">import</span> { Basin } <span class="tok-k">from</span> <span class="tok-s">'@basin/sdk'</span>;</span><span class="ln" style="--i:1"></span><span class="ln" style="--i:2"><span class="tok-k">const</span> basin = <span class="tok-k">new</span> <span class="tok-m">Basin</span>({ apiKey: process.env.<span class="tok-v">BASIN_KEY</span> });</span><span class="ln" style="--i:3"><span class="tok-k">const</span> probe = <span class="tok-k">await</span> basin.probes.<span class="tok-m">register</span>({</span><span class="ln" style="--i:4">  serial: <span class="tok-s">'BX-20417'</span>,</span><span class="ln" style="--i:5">  field: <span class="tok-s">'north-40'</span>,</span><span class="ln" style="--i:6">  depths: [<span class="tok-v">20</span>, <span class="tok-v">40</span>, <span class="tok-v">60</span>], <span class="tok-c">// cm</span></span><span class="ln" style="--i:7">});</span><span class="ln" style="--i:8">basin.<span class="tok-m">on</span>(<span class="tok-s">'reading'</span>, r =&gt; <span class="tok-m">plan</span>(r.moisture));<span class="caret"></span></span></pre>
+            </div>
+          </div>
+        </article>
+        <article class="card span-5" data-reveal style="--i:1">
+          <h3 class="card-title">Water used against water needed</h3>
+          <div class="art" style="place-items:end stretch">
+            <div class="bars" data-in style="--bars-h:250px">
+              <i style="--bar-v:38%;--i:0"><b style="--bar-part:30%"></b></i><i style="--bar-v:42%;--i:1"><b style="--bar-part:30%"></b></i><i style="--bar-v:47%;--i:2"><b style="--bar-part:32%"></b></i><i style="--bar-v:52%;--i:3"><b style="--bar-part:33%"></b></i><i style="--bar-v:58%;--i:4"><b style="--bar-part:35%"></b></i><i style="--bar-v:63%;--i:5"><b style="--bar-part:37%"></b></i><i style="--bar-v:69%;--i:6"><b style="--bar-part:40%"></b></i><i style="--bar-v:75%;--i:7"><b style="--bar-part:42%"></b></i><i style="--bar-v:82%;--i:8"><b style="--bar-part:45%"></b></i><i style="--bar-v:90%;--i:9"><b style="--bar-part:48%"></b></i><i style="--bar-v:100%;--i:10"><b style="--bar-part:50%"></b></i>
+            </div>
+          </div>
+          <div class="row small subtle" style="--gap:16px"><span class="row" style="--gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:var(--a-300)"></i>Applied</span><span class="row" style="--gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:var(--a-500)"></i>Needed</span></div>
+        </article>
+        <article class="card span-6" data-reveal>
+          <h3 class="card-title">Skip a cycle when rain is coming</h3>
+          <div class="art" data-in>
+            <div style="display:grid;justify-items:center">
+              <div class="pill-card"><i data-lucide="cloud-rain" style="width:28px;height:28px;stroke-width:1.25"></i>Rain on Thursday<span class="btn btn-primary btn-icon" style="--h:44px;margin-left:8px" aria-hidden="true"><i data-lucide="pause"></i></span></div>
+              <ul class="checklist" role="list">
+                <li>Forecast checked<span class="ok" style="--i:0"><i data-lucide="check" style="width:10px;height:10px;stroke-width:3"></i></span></li>
+                <li>Soil above 28%<span class="ok" style="--i:1"><i data-lucide="check" style="width:10px;height:10px;stroke-width:3"></i></span></li>
+                <li>Valve 3 held closed<span class="ok" style="--i:2"><i data-lucide="check" style="width:10px;height:10px;stroke-width:3"></i></span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="card span-6" data-reveal style="--i:1">
+          <h3 class="card-title">From one field to a whole valley</h3>
+          <div class="art">
+            <div class="cube-scene"><div class="cube" style="--s:215px"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube" style="--s:140px;animation-direction:reverse"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube" style="--s:76px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="trust" data-reveal>
+        <span class="row"><span class="ibox"><i data-lucide="plug"></i></span>Works with most valve controllers</span>
+        <span class="row"><span class="ibox"><i data-lucide="file-down"></i></span>Export every reading as CSV</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section line-top" data-carousel>
+    <div class="wrap head-row" data-reveal>
+      <h2 class="title">Trusted by growers <span class="mute">in dry places.</span></h2>
+      <div class="row" style="--gap:16px"><div class="dots"></div><button class="btn-circle btn" type="button" data-prev aria-label="Previous"><i data-lucide="arrow-left"></i></button><button class="btn-circle btn nudge" type="button" data-next aria-label="Next"><i data-lucide="arrow-right"></i></button></div>
+    </div>
+    <div class="carousel bleed" style="margin-top:48px;--peek:calc((100vw - min(100vw - 16px, 1280px))/2 + var(--pad))" data-reveal>
+      <figure class="quote">
+        <div class="quote-body">
+          <span class="wordmark" style="color:#fff;font-size:22px"><i data-lucide="sprout" style="width:22px;height:22px"></i>Valle Verde</span>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>We used to water on Mondays and Thursdays because that is what my father did. Now the probes decide. The almonds look the same and the pump runs a third less.</blockquote>
+          <figcaption class="quote-who">Ana Ruiz<span>Owner, Valle Verde Orchards</span></figcaption>
+        </div>
+        <div class="quote-side silk grain" style="display:grid;place-items:center"><div style="text-align:center"><div class="amount" style="font-size:72px">−31<span class="frac">%</span></div><p class="small" style="opacity:.8">pump hours per season</p></div></div>
+      </figure>
+      <figure class="quote">
+        <div class="quote-body">
+          <span class="wordmark" style="color:#fff;font-size:22px"><i data-lucide="mountain" style="width:22px;height:22px"></i>Northfork</span>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>A cracked line on the far block used to cost us a week of water before anyone drove out there. Basin flagged it the same afternoon.</blockquote>
+          <figcaption class="quote-who">Daniel Okafor<span>Irrigation lead, Northfork Farms</span></figcaption>
+        </div>
+        <div class="quote-side silk grain" style="display:grid;place-items:center"><div style="text-align:center"><div class="amount" style="font-size:72px">4<span class="frac">h</span></div><p class="small" style="opacity:.8">from leak to repair</p></div></div>
+      </figure>
+      <figure class="quote">
+        <div class="quote-body">
+          <span class="wordmark" style="color:#fff;font-size:22px"><i data-lucide="wheat" style="width:22px;height:22px"></i>Amberfield</span>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>The forecast skip alone paid for the probes in the first spring.</blockquote>
+          <figcaption class="quote-who">Mia Lindqvist<span>Agronomist, Amberfield Co-op</span></figcaption>
+        </div>
+        <div class="quote-side silk grain" style="display:grid;place-items:center"><div style="text-align:center"><div class="amount" style="font-size:72px">9</div><p class="small" style="opacity:.8">cycles skipped in April</p></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- APP SHOWCASE -->
+  <section class="section line-top">
+    <div class="wrap">
+      <div class="head center" data-reveal>
+        <span class="tag">Field app</span>
+        <h2 class="title"><span class="mute">Meet the</span> field app</h2>
+      </div>
+      <div class="showcase silk grain" data-reveal>
+        <div class="browser" style="height:min(600px,64vw)">
+          <div class="browser-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">app.basin.farm</span></div>
+          <iframe src="app.html" title="Field app preview" tabindex="-1" inert loading="lazy" style="width:133.34%;height:133.34%;border:0;transform:scale(.75);transform-origin:0 0"></iframe>
+        </div>
+        <div class="pblur"><i></i><i></i><i></i><i></i></div>
+        <div class="showcase-bar">
+          <span class="row" style="--gap:10px"><i data-lucide="smartphone"></i><i data-lucide="laptop"></i>Works in any browser, phone or laptop</span>
+          <a class="btn btn-light" href="app.html">Open the app</a>
+        </div>
+      </div>
+      <div class="features" style="margin-top:48px" data-stagger>
+        <div class="feature" data-reveal><h3><i data-lucide="map"></i>Draw your zones</h3><p>Trace blocks on the satellite map. Probes snap to the zone they sit in.</p></div>
+        <div class="feature" data-reveal><h3><i data-lucide="calendar-clock"></i>One plan per zone</h3><p>Each zone gets its own run time, set from its soil and its crop.</p></div>
+        <div class="feature" data-reveal><h3><i data-lucide="hand"></i>Override any day</h3><p>Water now or skip today. The plan adjusts the next cycle.</p></div>
+        <div class="feature" data-reveal><h3><i data-lucide="users"></i>Share with your crew</h3><p>Give field hands view or control access, per zone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section line-top" id="insights" data-carousel>
+    <div class="glow" style="--glow-c:var(--a-200);right:6%;top:10px"></div>
+    <div class="wrap head-row" data-reveal>
+      <h2 class="title"><span class="line">Everything</span><span class="line mute">behind the forecast.</span></h2>
+      <a class="btn btn-primary" href="#">All articles</a>
+    </div>
+    <div class="wrap row" style="margin-top:24px;--gap:8px"><button class="btn-circle btn" type="button" data-prev aria-label="Previous"><i data-lucide="arrow-left"></i></button><button class="btn-circle btn nudge" type="button" data-next aria-label="Next"><i data-lucide="arrow-right"></i></button><div class="dots" style="margin-left:12px"></div></div>
+    <div class="carousel bleed" style="margin-top:32px;--slide-gap:32px;--peek:calc((100vw - min(100vw - 16px, 1280px))/2 + var(--pad))" data-reveal>
+      <a class="post" href="#"><div class="post-cover"><div class="silk grain" style="position:absolute;inset:0;display:grid;place-items:center;color:#fff"><span class="wordmark" style="color:#fff">basin<span class="dot" style="color:#fff">.</span> <span class="lockup">Probes</span></span></div></div><h3>How deep should a soil probe go?</h3><p>Roots in an orchard and roots in a lettuce bed live at different depths. Here is how we pick 20, 40 and 60 cm, and when to change them.</p><time datetime="2026-12-02">Dec 2, 2026</time></a>
+      <a class="post" href="#"><div class="post-cover"><canvas data-topo data-seed="9" data-levels="14" style="position:absolute;inset:0;width:100%;height:100%;--topo:var(--a-450)"></canvas></div><h3>Reading a moisture curve</h3><p>The saw-tooth line in the app tells you more than "wet" or "dry". A short guide to what the slopes mean.</p><time datetime="2026-11-18">Nov 18, 2026</time></a>
+      <a class="post" href="#"><div class="post-cover"><canvas data-terrain data-seed="5" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div><h3>Why we skip cycles on a 60% rain chance</h3><p>We tested thresholds on 400 fields across two seasons. The answer surprised our agronomists.</p><time datetime="2026-10-30">Oct 30, 2026</time></a>
+      <a class="post" href="#"><div class="post-cover"><div class="tint-card grid-lines" style="position:absolute;inset:0;border-radius:0;display:grid;place-items:center"><span class="amount" style="font-size:56px">−1.2<span class="frac">ML</span></span></div></div><h3>One season at Northfork Farms</h3><p>Three blocks, nine probes and a cracked main line. What changed after the first month.</p><time datetime="2026-10-12">Oct 12, 2026</time></a>
+    </div>
+  </section>
+
+  <!-- TOPO BAND + CTA -->
+  <div class="band line-top" aria-hidden="true"><canvas data-topo data-seed="21" data-levels="22"></canvas></div>
+  <section class="section line-top" style="padding-block:12px">
+    <div class="cta notch mid" data-reveal>
+      <div class="overlay grid-lines"></div>
+      <h2 class="title"><span class="line">Water less.</span><span class="line">Grow the same.</span></h2>
+      <p>Probes ship in a week. Setup takes one afternoon per field.</p>
+      <a class="btn btn-light btn-lg" href="#" style="margin-top:8px">Book a field visit</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap" style="max-width:1184px">
+    <div class="footer-top">
+      <div class="stack" style="--gap:16px;max-width:280px">
+        <span class="wordmark" style="font-size:22px">basin<span class="dot">.</span></span>
+        <p class="small subtle">Soil sensors and water plans for irrigated farms.</p>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div><h4>Product</h4><a href="#sensors">Sensors</a><a href="app.html">Field app</a><a href="#">Pricing</a></div>
+        <div><h4>Company</h4><a href="#">About</a><a href="#">Contact</a></div>
+        <div><h4>Resources</h4><a href="docs.html">Docs</a><a href="#insights">Blog</a><a href="#">Status</a></div>
+        <div><h4>Social</h4><a href="#">X</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+      </nav>
+    </div>
+    <div class="footer-mark" aria-hidden="true"><svg viewBox="0 0 1000 205"><text x="0" y="190" textLength="1000" lengthAdjust="spacingAndGlyphs">basin.</text></svg></div>
+    <div class="footer-legal"><span>© 2026 Basin Labs</span><span class="row" style="--gap:24px"><a href="#">Privacy</a><a href="#">Terms</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

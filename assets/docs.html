@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-accent="moss" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start — Basin Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="sandstone.css">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="sandstone.js" defer></script>
+</head>
+<body>
+<header class="docs-top">
+  <div class="docs-bar">
+    <a href="landing.html" class="wordmark" style="font-size:22px">basin<span class="dot">.</span><span style="margin-left:10px;padding-left:10px;border-left:1px solid var(--line);font:500 14px/1 var(--font-body);letter-spacing:.04em">DOCS</span></a>
+    <button class="searchbox" type="button" data-dialog="palette"><i data-lucide="search"></i>Search<span class="kbds"><span class="kbd">⌘</span><span class="kbd">K</span></span></button>
+    <div class="row" style="--gap:8px"><a class="btn btn-primary btn-sm hide-sm" href="app.html">Open app</a><button class="btn btn-icon docs-burger" type="button" aria-label="Pages" data-sheet-toggle style="background:none"><i data-lucide="menu"></i></button></div>
+  </div>
+  <nav class="docs-tabs" aria-label="Sections"><a href="#">Home</a><a href="#" aria-current="page">API</a><a href="#">Sensors</a><a href="#">Field app</a></nav>
+</header>
+
+<div class="scrim docs-scrim"></div>
+<div class="docs">
+  <aside class="docs-side" aria-label="Pages">
+    <h5>Getting started</h5>
+    <a href="#"><i data-lucide="layout-grid"></i>Overview</a>
+    <a href="#" aria-current="page"><i data-lucide="play"></i>Quick start</a>
+    <a href="#"><i data-lucide="download"></i>Install the SDK</a>
+    <h5>Concepts</h5>
+    <a href="#"><i data-lucide="radio-tower"></i>Probes</a>
+    <a href="#"><i data-lucide="map"></i>Zones</a>
+    <a href="#"><i data-lucide="calendar-clock"></i>Plans</a>
+    <a href="#"><i data-lucide="bell"></i>Alerts</a>
+    <h5>Reference</h5>
+    <a href="#"><i data-lucide="key-round"></i>Authentication</a>
+    <a href="#"><i data-lucide="circle-alert"></i>Errors</a>
+    <a href="#"><i data-lucide="webhook"></i>Webhooks</a>
+    <div class="row" style="margin-top:auto;padding-top:16px;--gap:4px">
+      <button class="btn btn-icon btn-sm" type="button" data-theme-set="light" aria-label="Light theme" style="background:none"><i data-lucide="sun"></i></button>
+      <button class="btn btn-icon btn-sm" type="button" data-theme-set="auto" aria-label="System theme" style="background:none"><i data-lucide="monitor"></i></button>
+      <button class="btn btn-icon btn-sm" type="button" data-theme-set="dark" aria-label="Dark theme" style="background:none"><i data-lucide="moon"></i></button>
+    </div>
+  </aside>
+
+  <main class="docs-main">
+    <div class="docs-cover"><div class="overlay grid-lines"></div><span class="wordmark" style="color:#fff;font-size:44px">basin<span class="dot" style="color:#fff">.</span><span style="margin-left:14px;padding-left:14px;border-left:1.5px solid rgb(255 255 255/.7);font-weight:400;letter-spacing:-.01em">API</span></span></div>
+    <div class="row between" style="margin-bottom:12px"><nav class="crumbs" aria-label="Breadcrumb"><span>API</span><i data-lucide="chevron-right" style="width:12px;height:12px"></i><span>Getting started</span></nav><button class="btn btn-ghost btn-sm" type="button" data-copy-from=".prose" ><i data-lucide="copy" class="ic-copy"></i><i data-lucide="check" class="ic-done"></i><span data-label>Copy page</span></button></div>
+    <article class="prose">
+      <h1>Quick start</h1>
+      <p>Register a probe, read its first values and set an alert. You need an API key from <a href="app.html">Settings → API</a> and one probe that is already in the ground.</p>
+
+      <h2 id="install">Install</h2>
+      <div class="codeblock"><div class="codeblock-head"><span>Terminal</span><button class="btn btn-icon btn-sm" type="button" data-copy="npm i @basin/sdk" aria-label="Copy command" style="background:none"><i data-lucide="copy" class="ic-copy"></i><i data-lucide="check" class="ic-done"></i></button></div><pre>npm i @basin/sdk</pre></div>
+
+      <h2 id="steps">Connect a probe</h2>
+      <ol class="steps">
+        <li><b>Create a client</b><p>Keep the key on your server. Never ship it to a browser.</p></li>
+        <li><b>Register the probe</b><p>The serial is printed on the cap. Depths are in centimetres.</p>
+          <div class="codeblock" style="margin-top:12px"><div class="codeblock-head"><span>register.ts</span><button class="btn btn-icon btn-sm" type="button" data-copy-from="#reg" aria-label="Copy code" style="background:none"><i data-lucide="copy" class="ic-copy"></i><i data-lucide="check" class="ic-done"></i></button></div>
+<pre id="reg"><span class="tok-k">import</span> { Basin } <span class="tok-k">from</span> <span class="tok-s">'@basin/sdk'</span>;
+
+<span class="tok-k">const</span> basin = <span class="tok-k">new</span> <span class="tok-m">Basin</span>({ apiKey: process.env.<span class="tok-v">BASIN_KEY</span> });
+<span class="tok-k">const</span> probe = <span class="tok-k">await</span> basin.probes.<span class="tok-m">register</span>({ serial: <span class="tok-s">'BX-20417'</span>, field: <span class="tok-s">'north-40'</span>, depths: [<span class="tok-v">20</span>, <span class="tok-v">40</span>, <span class="tok-v">60</span>] });</pre></div></li>
+        <li><b>Read the first values</b><p>The first reading arrives within 15 minutes of power-on.</p></li>
+      </ol>
+      <div class="callout"><i data-lucide="info"></i><p>Probes report every 15 minutes. Asking more often returns the same reading.</p></div>
+
+      <h2 id="alerts">Set an alert</h2>
+      <p>Alerts fire once when a value crosses the line, and once more when it comes back.</p>
+      <h3 id="alert-shape">Alert fields</h3>
+      <ul><li><code>metric</code>: <code>moisture</code>, <code>pressure</code> or <code>battery</code></li><li><code>below</code> or <code>above</code>: the threshold</li><li><code>notify</code>: phone numbers or a webhook URL</li></ul>
+      <div class="callout warn"><i data-lucide="triangle-alert"></i><p>Webhook URLs must use HTTPS. Plain HTTP is refused with error <code>422</code>.</p></div>
+
+      <h2 id="next">Next steps</h2>
+      <div class="grid" style="--cols:2;--gap:12px">
+        <a class="card-white" href="#" style="padding:16px;display:grid;gap:6px"><span class="ibox"><i data-lucide="map"></i></span><b style="font-weight:500;color:var(--fg)">Draw zones</b><span class="small subtle">Group probes by crop and valve.</span></a>
+        <a class="card-white" href="#" style="padding:16px;display:grid;gap:6px"><span class="ibox"><i data-lucide="webhook"></i></span><b style="font-weight:500;color:var(--fg)">Webhooks</b><span class="small subtle">Push readings to your own system.</span></a>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Pages"><a href="#">Previous<b>Overview</b></a><a href="#">Next<b>Install the SDK</b></a></nav>
+  </main>
+
+  <nav class="toc" data-toc aria-label="On this page">
+    <h5><i data-lucide="text" style="width:12px;height:12px"></i>On this page</h5>
+    <a href="#install">Install</a><a href="#steps">Connect a probe</a><a href="#alerts">Set an alert</a><a href="#alert-shape" class="sub">Alert fields</a><a href="#next">Next steps</a>
+  </nav>
+</div>
+
+<dialog class="modal palette" id="palette" data-palette aria-label="Search the docs">
+  <div class="control"><i data-lucide="search" class="affix"></i><input placeholder="Search the docs" aria-label="Search the docs"><span class="kbd">esc</span></div>
+  <div class="palette-list">
+    <div role="group"><p class="palette-group">Pages</p>
+      <a class="menu-item" data-item href="#"><i data-lucide="file-text"></i><span data-t>Quick start</span></a>
+      <a class="menu-item" data-item href="#"><i data-lucide="file-text"></i><span data-t>Install the SDK</span></a>
+      <a class="menu-item" data-item href="#"><i data-lucide="file-text"></i><span data-t>Webhooks</span></a>
+      <a class="menu-item" data-item href="#"><i data-lucide="file-text"></i><span data-t>Errors</span></a>
+    </div>
+    <p class="palette-empty" hidden>No page matches that.</p>
+  </div>
+</dialog>
+</body>
+</html>

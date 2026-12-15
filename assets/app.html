@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-accent="moss" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North 40 — Basin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="sandstone.css">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="sandstone.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in" style="width:min(100% - 16px,960px);padding-inline:24px">
+    <a href="landing.html" class="wordmark" aria-label="Basin home">basin<span class="dot">.</span></a>
+    <div class="row" style="--gap:8px">
+      <button class="searchbox" type="button" data-dialog="palette" style="width:auto;gap:10px" aria-label="Search"><i data-lucide="search"></i><span class="hide-sm">Search</span><span class="kbds"><span class="kbd">⌘</span><span class="kbd">K</span></span></button>
+      <div class="dropdown" data-menu>
+        <button class="btn btn-icon" type="button" aria-label="More" style="background:none"><i data-lucide="ellipsis-vertical"></i></button>
+        <div class="menu right" style="min-width:220px">
+          <button class="menu-item" type="button" data-theme-set="light"><i data-lucide="sun"></i>Light</button>
+          <button class="menu-item" type="button" data-theme-set="dark"><i data-lucide="moon"></i>Dark</button>
+          <button class="menu-item" type="button" data-theme-set="auto"><i data-lucide="monitor"></i>System</button>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="docs.html"><i data-lucide="book-open"></i>Docs</a>
+          <a class="menu-item" href="#settings"><i data-lucide="settings"></i>Settings</a>
+        </div>
+      </div>
+      <div class="btn-split">
+        <button class="btn btn-primary" type="button" data-dialog="water-now">Water now</button>
+        <div class="dropdown" data-menu>
+          <button class="btn btn-primary" type="button" aria-label="More watering actions" style="border-radius:0 999px 999px 0;padding:0 10px;box-shadow:inset 1px 0 0 rgb(255 255 255/.2)"><i data-lucide="chevron-down"></i></button>
+          <div class="menu right" style="min-width:220px">
+            <button class="menu-item" type="button" onclick="S.toast('All zones paused for 24 hours')"><i data-lucide="pause"></i>Pause all for 24 h</button>
+            <button class="menu-item" type="button" onclick="S.toast('Plan synced to controllers')"><i data-lucide="refresh-cw"></i>Sync to controllers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="frame" style="width:min(100% - 16px,960px)">
+  <div class="app-col" style="padding-inline:24px">
+    <div class="ftabs" role="tablist" aria-label="Fields">
+      <button class="ftab" role="tab" aria-selected="true" aria-controls="f-north" type="button"><i data-lucide="sprout"></i>North 40 <span class="badge badge-success">Healthy</span></button>
+      <button class="ftab" role="tab" aria-controls="f-orchard" type="button"><i data-lucide="trees"></i>Orchard <span class="badge badge-warning">1 dry zone</span></button>
+      <button class="ftab" role="tab" aria-controls="f-green" type="button"><i data-lucide="warehouse"></i>Greenhouse</button>
+    </div>
+
+    <!-- FIELD: data -->
+    <section id="f-north" role="tabpanel" class="stack" style="--gap:12px;padding-top:16px">
+      <div class="tint-card on-dark tint-split" style="min-height:260px">
+        <div class="overlay grid-lines"></div>
+        <div class="stack" style="--gap:6px">
+          <span class="row small muted" style="--gap:6px">Soil moisture, 40 cm</span>
+          <span class="amount" style="margin-top:28px">31<span class="frac">.4%</span></span>
+          <span class="small muted">Target 28 to 35%</span>
+          <div class="row" style="margin-top:auto;padding-top:24px"><button class="btn btn-light" type="button" data-dialog="water-now"><i data-lucide="droplets"></i>Water now</button><a class="btn btn-glass" href="#forecast-panel"><i data-lucide="calendar-clock"></i>Edit plan</a></div>
+        </div>
+        <div class="stack" style="--gap:12px;justify-content:space-between">
+          <span class="badge" style="align-self:flex-end"><span class="live"></span>Live</span>
+          <div class="glass" style="padding:16px">
+            <span class="ibox glass" style="margin-bottom:12px"><i data-lucide="cloud-rain"></i></span>
+            <p class="small" style="font-weight:500">Next cycle skipped</p>
+            <p class="small muted">Rain is likely on Thursday. Zone 4 waters Friday at 05:30 instead.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <div style="flex:3 1 260px;display:flex;align-items:center;gap:16px"><div><span class="k"><i data-lucide="activity" style="width:14px;height:14px"></i>Moisture, 7 days</span><span class="v num">31.4%</span></div><div data-chart="[29,27,33,31,28,34,30,32,31.4]" data-mini style="--chart-h:40px;flex:1;color:var(--a-600)"></div></div>
+        <div><span class="k"><i data-lucide="droplet" style="width:14px;height:14px"></i>Water today</span><span class="v num">4.2K L</span></div>
+        <div><span class="k"><i data-lucide="cloud-rain" style="width:14px;height:14px"></i>Next rain</span><span class="v">Thu</span></div>
+      </div>
+
+      <div class="panels" data-acc>
+        <div class="panel is-open">
+          <button class="acc-btn" type="button"><i data-lucide="layout-grid"></i>Zones<span class="meta">6 zones, 41 ha</span><i data-lucide="chevron-down" class="chev"></i></button>
+          <div class="acc-panel"><div><div class="stack" style="--gap:16px">
+            <div><p class="small muted">Water this week</p><p class="amount num" style="font-size:32px">28.6K L</p></div>
+            <div class="tiles">
+              <div class="tile hatch" style="--tile-w:7;--tile-h:2"><b>Zone 1, almonds</b><span>34%</span></div>
+              <div class="tile hatch" style="--tile-w:5;--tile-h:2"><b>Zone 2, almonds</b><span>22%</span></div>
+              <div class="tile hatch" style="--tile-w:4;--tile-h:2"><b>Zone 3, walnuts</b><span>17%</span></div>
+              <div class="tile hatch" style="--tile-w:3;--tile-h:2;--tile-c:var(--warning)"><b>Zone 4, cover crop</b><span>13%</span></div>
+              <div class="tile hatch" style="--tile-w:3;--tile-h:2"><b>Zone 5</b><span>9%</span></div>
+              <div class="tile hatch" style="--tile-w:2;--tile-h:2"><b>Zone 6</b><span>5%</span></div>
+            </div>
+          </div></div></div>
+        </div>
+        <div class="panel">
+          <button class="acc-btn" type="button"><i data-lucide="bell"></i>Alerts<span class="meta">2 open</span><i data-lucide="chevron-down" class="chev"></i></button>
+          <div class="acc-panel"><div><div>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th>Alert</th><th>Zone</th><th>Since</th><th>Status</th><th class="r">Text me</th></tr></thead>
+              <tbody>
+                <tr><td>Moisture below 18%</td><td>Zone 4</td><td class="num">Today, 06:10</td><td><span class="badge badge-warning">Open</span></td><td class="r"><input class="switch" type="checkbox" checked aria-label="Text me about zone 4 moisture"></td></tr>
+                <tr><td>Pressure drop on line B</td><td>Zone 2</td><td class="num">Yesterday, 17:42</td><td><span class="badge badge-warning">Open</span></td><td class="r"><input class="switch" type="checkbox" checked aria-label="Text me about line B pressure"></td></tr>
+                <tr><td>Probe battery at 15%</td><td>Zone 6</td><td class="num">Dec 9</td><td><span class="badge">Resolved</span></td><td class="r"><input class="switch" type="checkbox" aria-label="Text me about zone 6 battery"></td></tr>
+              </tbody>
+            </table></div>
+          </div></div></div>
+        </div>
+        <div class="panel" id="forecast-panel">
+          <button class="acc-btn" type="button"><i data-lucide="calculator"></i>Forecast<i data-lucide="chevron-down" class="chev" style="margin-left:auto"></i></button>
+          <div class="acc-panel"><div><div class="stack" style="--gap:16px">
+            <div class="grid" style="--cols:3;--gap:12px;align-items:end">
+              <div class="field"><label class="label" for="weekly">Water per week</label><div class="control"><input id="weekly" inputmode="numeric" value="28600"><span class="affix">L</span></div></div>
+              <div class="field select" data-select>
+                <span class="label" id="sched-l">Schedule</span>
+                <button class="control" type="button" aria-labelledby="sched-l"><span data-value>Every 2 days</span><i data-lucide="chevron-down" class="chev"></i></button>
+                <input type="hidden" id="sched" value="2">
+                <div class="menu">
+                  <div class="menu-item" role="option" data-value="1">Daily<i data-lucide="check" class="tick"></i></div>
+                  <div class="menu-item" role="option" data-value="2" aria-selected="true">Every 2 days<i data-lucide="check" class="tick"></i></div>
+                  <div class="menu-item" role="option" data-value="3">Twice a week<i data-lucide="check" class="tick"></i></div>
+                </div>
+              </div>
+              <label class="choice" style="height:44px"><input class="switch" type="checkbox" id="skip" checked>Skip when rain is likely</label>
+            </div>
+            <div class="strip" style="border-radius:var(--r-2xl)">
+              <div><span class="k"><span class="live" style="width:6px;height:6px"></span>Next 30 days</span><span class="v num" id="f-total">—</span></div>
+              <div><span class="k">Saved against the calendar</span><span class="v num" id="f-saved">—</span></div>
+            </div>
+            <div class="card" style="padding:16px 16px 8px;background:var(--surface)"><div id="f-chart" data-chart="[0,1]" data-labels="Dec 16,Dec 23,Dec 30,Jan 6,Jan 13" style="--chart-h:220px"></div></div>
+          </div></div></div>
+        </div>
+        <div class="panel" id="settings">
+          <button class="acc-btn" type="button"><i data-lucide="settings"></i>Settings<i data-lucide="chevron-down" class="chev" style="margin-left:auto"></i></button>
+          <div class="acc-panel"><div><div>
+            <form class="stack" style="--gap:16px" data-validate data-done="Settings saved">
+              <div class="grid" style="--cols:2;--gap:12px">
+                <div class="field"><label class="label" for="low">Alert when moisture is below</label><div class="control"><input id="low" type="number" min="5" max="60" required value="18" data-msg="Use a number from 5 to 60."><span class="affix">%</span></div><p class="hint">5 to 60</p></div>
+                <div class="field"><label class="label" for="phone">Phone for alerts</label><div class="control"><input id="phone" type="tel" pattern="\+?[0-9 ]{8,15}" required placeholder="+34 600 000 000" data-msg="Enter a phone number with 8 to 15 digits."></div><p class="hint">We text this number only for open alerts.</p></div>
+              </div>
+              <div class="field"><label class="label" for="notes">Notes for the crew</label><div class="control area"><textarea id="notes" placeholder="Gate code, valve quirks"></textarea></div></div>
+              <label class="choice"><input class="check" type="checkbox" checked>Pause watering when wind is above 30 km/h</label>
+              <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost" type="reset">Reset</button><button class="btn btn-primary" type="submit">Save settings</button></div>
+            </form>
+          </div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELD: empty -->
+    <section id="f-orchard" role="tabpanel" hidden style="padding-top:16px">
+      <div class="card-white empty">
+        <span class="ibox"><i data-lucide="radio-tower"></i></span>
+        <p style="color:var(--fg);font-weight:500">No probes in this field yet</p>
+        <p style="max-width:320px">Add a probe to start getting readings. It takes about ten minutes per probe.</p>
+        <a class="btn btn-primary" href="docs.html">Add a probe</a>
+      </div>
+    </section>
+
+    <!-- FIELD: loading -->
+    <section id="f-green" role="tabpanel" hidden class="stack" style="--gap:12px;padding-top:16px" aria-busy="true">
+      <span class="skel" style="height:260px;border-radius:var(--r-3xl)"></span>
+      <span class="skel" style="height:74px;border-radius:var(--r-3xl)"></span>
+      <span class="skel" style="height:56px;border-radius:var(--r-3xl)"></span>
+    </section>
+  </div>
+</main>
+
+<!-- Water now -->
+<dialog class="modal" id="water-now" aria-labelledby="wn-title">
+  <form method="dialog" id="wn-form">
+    <div class="modal-head"><h2 class="h3" id="wn-title">Water now</h2><button class="btn btn-icon btn-sm" type="button" data-close aria-label="Close" style="background:none"><i data-lucide="x"></i></button></div>
+    <div class="modal-body stack" style="--gap:16px" id="wn-step-1">
+      <div class="field select" data-select>
+        <span class="label" id="zone-l">Zone</span>
+        <button class="control" type="button" aria-labelledby="zone-l"><span data-value>Zone 4, cover crop</span><i data-lucide="chevron-down" class="chev"></i></button>
+        <input type="hidden" id="zone" value="4">
+        <div class="menu">
+          <div class="menu-item" role="option" data-value="1">Zone 1, almonds<i data-lucide="check" class="tick"></i></div>
+          <div class="menu-item" role="option" data-value="2">Zone 2, almonds<i data-lucide="check" class="tick"></i></div>
+          <div class="menu-item" role="option" data-value="4" aria-selected="true">Zone 4, cover crop<i data-lucide="check" class="tick"></i></div>
+        </div>
+      </div>
+      <div class="field"><label class="label" for="mins">Run time</label><div class="control big"><input id="mins" inputmode="numeric" value="20"><span class="affix">min</span></div></div>
+      <div class="seg block" role="tablist" aria-label="Quick run time" id="quick">
+        <button role="tab" type="button" data-min="10">10 min</button><button role="tab" type="button" data-min="20" aria-selected="true">20 min</button><button role="tab" type="button" data-min="45">45 min</button>
+      </div>
+      <div class="row between small"><span class="muted">Water used</span><span class="num" id="wn-liters">about 1.24K L</span></div>
+      <button class="btn btn-primary btn-lg btn-block" type="button" id="wn-go">Start watering</button>
+    </div>
+    <div class="modal-body" id="wn-step-2" hidden style="display:grid;justify-items:center;gap:12px;text-align:center;padding-block:40px 24px">
+      <svg class="check-draw" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--success)"/><path d="M18 29l7 7 13-15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="h3">Zone 4 is watering</p>
+      <p class="small subtle">It stops by itself in 20 minutes.</p>
+      <button class="btn btn-primary btn-block" type="button" data-close style="margin-top:12px">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ⌘K -->
+<dialog class="modal palette" id="palette" data-palette aria-label="Search">
+  <div class="control"><i data-lucide="search" class="affix"></i><input placeholder="Search fields, zones and actions" aria-label="Search"><span class="kbd">esc</span></div>
+  <div class="palette-list">
+    <div role="group"><p class="palette-group">Fields</p>
+      <a class="menu-item" data-item href="#"><i data-lucide="sprout"></i><span data-t>North 40</span></a>
+      <a class="menu-item" data-item href="#"><i data-lucide="trees"></i><span data-t>Orchard</span></a>
+      <a class="menu-item" data-item href="#"><i data-lucide="warehouse"></i><span data-t>Greenhouse</span></a>
+    </div>
+    <div role="group"><p class="palette-group">Actions</p>
+      <button class="menu-item" data-item type="button" data-dialog="water-now"><i data-lucide="droplets"></i><span data-t>Water a zone now</span></button>
+      <a class="menu-item" data-item href="#settings"><i data-lucide="settings"></i><span data-t>Alert settings</span></a>
+      <a class="menu-item" data-item href="docs.html"><i data-lucide="book-open"></i><span data-t>Read the docs</span></a>
+    </div>
+    <p class="palette-empty" hidden>Nothing matches. Try a field or zone name.</p>
+  </div>
+</dialog>
+
+<script>
+// page wiring: forecast numbers + water-now steps (everything generic lives in sandstone.js)
+addEventListener('DOMContentLoaded', () => {
+  const $ = s => document.querySelector(s);
+  const forecast = () => {
+    const weekly = +$('#weekly').value.replace(/\D/g, '') || 0, every = +$('#sched').value, skip = $('#skip').checked;
+    const rain = [4, 11, 12, 19, 26];
+    let sum = 0, cal = 0; const vals = [];
+    for (let d = 0; d < 30; d++) {
+      const run = d % every === 0, per = weekly / (7 / every);
+      cal += run ? per : 0;
+      sum += run && !(skip && rain.includes(d)) ? per : 0;
+      vals.push(sum);
+    }
+    $('#f-total').textContent = S.fmt.compact(sum) + ' L';
+    $('#f-saved').textContent = S.fmt.compact(cal - sum) + ' L';
+    $('#f-chart').chart?.update(vals);
+  };
+  ['#weekly', '#sched', '#skip'].forEach(s => $(s).addEventListener(s === '#weekly' ? 'input' : 'change', forecast));
+  setTimeout(forecast);
+  const liters = () => ($('#wn-liters').textContent = 'about ' + S.fmt.compact(Math.round(+$('#mins').value * 62 / 10) * 10) + ' L');
+  $('#mins').addEventListener('input', liters);
+  $('#quick').addEventListener('tabchange', e => { $('#mins').value = $('#quick').children[e.detail].dataset.min; liters(); });
+  $('#wn-go').addEventListener('click', () => { $('#wn-step-1').hidden = true; $('#wn-step-2').hidden = false; });
+  $('#water-now').addEventListener('close', () => { $('#wn-step-1').hidden = false; $('#wn-step-2').hidden = true; });
+});
+</script>
+</body>
+</html>
